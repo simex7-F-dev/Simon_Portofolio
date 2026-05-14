@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simon Kahsay | Cybersecurity Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #020617, #0f172a, #111827);
+      color: #f8fafc;
+      line-height: 1.7;
+    }
+
+    header {
+      min-height: 100vh;
+      background: linear-gradient(rgba(2,6,23,0.8), rgba(15,23,42,0.9)),
+      url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      color: #38bdf8;
+      text-shadow: 0 0 20px rgba(56,189,248,0.6);
+      margin-bottom: 15px;
+    }
+
+    header p {
+      max-width: 800px;
+      font-size: 1.2rem;
+      color: #e2e8f0;
+    }
+
+    .typing {
+      color: #facc15;
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 1.3rem;
+    }
+
+    nav {
+      background: rgba(15,23,42,0.95);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    nav a {
+      color: #f8fafc;
+      margin: 0 18px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      width: 0;
+      height: 2px;
+      background: #38bdf8;
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 2.3rem;
+      margin-bottom: 25px;
+      color: #38bdf8;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      width: 60%;
+      height: 3px;
+      background: #38bdf8;
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      border-radius: 10px;
+    }
+
+    .card {
+      background: rgba(30,41,59,0.85);
+      border: 1px solid rgba(56,189,248,0.2);
+      padding: 30px;
+      border-radius: 18px;
+      margin-top: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 25px rgba(56,189,248,0.2);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .skill {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #0f172a;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    .skill:hover {
+      transform: scale(1.08);
+    }
+
+    .project-title {
+      color: #facc15;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #0f172a;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(56,189,248,0.6);
+    }
+
+    .contact-info {
+      margin-top: 20px;
+    }
+
+    .contact-info p {
+      margin: 10px 0;
+      color: #cbd5e1;
+    }
+
+    .contact-info a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: #020617;
+      color: #94a3b8;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.7rem;
+      }
+
+      header p {
+        font-size: 1rem;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Simon Kahsay</h1>
+    <p>
+      IT Student | Cybersecurity Learner | Software Developer | Electronics Technician
+    </p>
+    <p class="typing" id="typing"></p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>
+        Hi, my name is Simon, and I am an IT student with a growing passion for cybersecurity, networking, and software development. I am currently part of the ALX Africa AI Career Essentials (AiCE) Program and cybersecurity program, where I continue developing technical, analytical, and professional skills.
+      </p>
+      <br>
+      <p>
+        I am especially interested in Defensive Blue Team operations, cybersecurity analysis, IoT security, and system protection. My background in IT and electronics equipment servicing helps me understand both software and hardware technologies, allowing me to approach problems from multiple perspectives.
+      </p>
+      <br>
+      <p>
+        I enjoy learning through hands-on projects, cybersecurity labs, and real-world technical challenges. My goal is to become a skilled cybersecurity professional who helps organizations secure systems and solve technical problems.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <div class="skill">TCP/IP</div>
+      <div class="skill">DNS</div>
+      <div class="skill">Networking</div>
+      <div class="skill">Linux</div>
+      <div class="skill">OSINT</div>
+      <div class="skill">Cybersecurity</div>
+      <div class="skill">Database Management</div>
+      <div class="skill">Technical Troubleshooting</div>
+      <div class="skill">System Administration</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">HTML & CSS</div>
+      <div class="skill">Problem Solving</div>
+      <div class="skill">Programming Fundamentals</div>
+      <div class="skill">Hardware Technician</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="card">
+      <h3 class="project-title">STEM Learning Platform</h3>
+      <img src="2.png.png" alt="STEM Learning Platform" style="width:30%; border-radius:15px; margin:20px 0; box-shadow:0 6px 15px rgba(0,0,0,0.4);">
+      <p>
+        Designed a modern STEM learning platform mobile interface focused on improving digital learning experiences for students. The platform includes subject categories such as Biology, Chemistry, Physics, Mathematics, and ICT with a clean and user-friendly interface.
+      </p>
+      <br>
+      <p>
+        This project strengthened my UI/UX understanding, mobile-friendly design concepts, and frontend development creativity.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 class="project-title">Campus Network Design</h3>
+      <img src="1.png.png" alt="Campus Network Design" style="width:30%; border-radius:15px; margin:20px 0; box-shadow:0 6px 15px rgba(0,0,0,0.4);">
+      <p>
+        Designed a campus network infrastructure connecting multiple buildings, switches, servers, routers, wireless access points, and computer laboratories.
+      </p>
+      <br>
+      <p>
+        The network design demonstrates understanding of networking concepts including routers, firewalls, distribution switches, server infrastructure, structured cabling, and wireless connectivity for educational environments.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 class="project-title">TryHackMe Cybersecurity Investigation Challenge</h3>
+      <p><strong>Objective:</strong> Investigate cybersecurity-related tasks and identify suspicious activity using beginner cybersecurity tools and techniques.</p>
+      <br>
+      <p><strong>Tools Used:</strong> TryHackMe, Linux Commands, OSINT Techniques, Networking Fundamentals.</p>
+      <br>
+      <p><strong>Findings:</strong> Improved understanding of Linux commands, cybersecurity workflows, structured investigation methods, and technical problem-solving.</p>
+      <br>
+      <p><strong>Learning Outcome:</strong> Developed stronger cybersecurity analysis skills and gained practical hands-on experience with security investigations.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="project-title">School Management Database System</h3>
+      <p>
+        Designed a Microsoft Access-based school management system including Students, Teachers, Courses, Departments, Enrollments, and Grades tables.
+      </p>
+      <br>
+      <p>
+        Created relationships, queries, forms, and reports to improve data organization and management efficiency.
+      </p>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications & Learning Goals</h2>
+    <div class="card">
+      <ul>
+       <li>ALX Africa AI Career Essentials (AiCE) Program</li>
+        <li>ALX Africa Cybersecurity Program</li>
+        <li>Udacity Programming Fundamentals</li>
+        <li>Udemy Frontend Web development</li>
+        <li>CompTIA Security+ (Planned)</li>
+        <li>CompTIA Network+ (Planned)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p>
+        If you are looking for a cybersecurity intern, software developer, IT technician, or someone with electronics servicing skills, I would be happy to connect and contribute to your team or project.
+      </p>
+
+      <div class="contact-info">
+        <p><strong>Phone & WhatsApp:</strong> <a href="tel:+251973325979">+251973325979</a></p>
+        <p><strong>Email:</strong> <a href="mailto:simonkahsay66@gmail.com">simonkahsay66@gmail.com</a></p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/simon-kahsay-6528a0380" target="_blank">www.linkedin.com/in/simon-kahsay-6528a0380</a></p>
+      </div>
+
+      <a href="mailto:simonkahsay66@gmail.com" class="btn">Contact Me</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Simon | Cybersecurity Portfolio</p>
+  </footer>
+
+  <script>
+    const text = [
+      "Cybersecurity Learner",
+      "Software Developer",
+      "IT Technician",
+      "Future Blue Team Analyst"
+    ];
+
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+
+    (function type() {
+      if (count === text.length) {
+        count = 0;
+      }
+
+      currentText = text[count];
+      letter = currentText.slice(0, ++index);
+
+      document.getElementById("typing").textContent = letter;
+
+      if (letter.length === currentText.length) {
+        count++;
+        index = 0;
+        setTimeout(type, 1500);
+      } else {
+        setTimeout(type, 100);
+      }
+    })();
+  </script>
+
+</body>
+</html>
